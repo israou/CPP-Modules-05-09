@@ -18,7 +18,7 @@ $(NAME): $(OBJ)
 	@($(CPP) $(OBJ) $(CFLAGS) -o $(NAME))
 	@echo "✅ $(NAME) is ready !"
 
-%.o : %.cpp Bureaucrat.hpp
+%.o : %.cpp Bureaucrat.hpp Form.hpp
 	@($(CPP) $(CFLAGS) -c $< -o $@)
 
 clean:

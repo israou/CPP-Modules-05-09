@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/14 02:01:22 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/14 03:24:04 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/14 22:36:15 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ int	Form::getGradeRequiredToExecute()const
 
 void	Form::beSigned(const Bureaucrat& bureaucrat)
 {
-	if (bureaucrat.getGrade() > this->getGradeRequiredToSign())  // N'oublie pas les parenthèses pour getGrade()
+	if (bureaucrat.getGrade() > this->getGradeRequiredToSign())
 		throw Form::GradeTooLowException();
 	this->isSigned = true;
 }

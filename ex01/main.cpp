@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/14 02:57:39 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/14 03:42:40 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/14 22:40:06 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,3 +67,8 @@ int main()
 	}
 	return (0);
 }
+
+//MAIS dès qu'une exception est lancée
+//on saute directement au catch et on n'exécute pas les tests suivants
+//multiple try-catch :
+// Les tests continuent même si un test précédent a échoué
