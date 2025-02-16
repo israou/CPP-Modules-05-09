@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/14 22:52:58 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/15 03:37:19 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/16 23:33:10 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,12 +47,8 @@ class	Bureaucrat
 			virtual const char* what() const throw();
 		};
 		void signAForm(AForm& form);
-		void executeForm(AForm const & form) const;
+		void executeAForm(AForm const & form) const;
 };
 
 std::ostream& operator<<(std::ostream& out, const Bureaucrat& bureaucrat);
 #endif
-
-////j ai changé FORM a AForm partout
-//j ai ajouté une nouvelle fct : executeForm()
-//qui permet d exxecuter un formulaire 

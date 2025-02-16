@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/14 22:51:17 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/14 22:52:31 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/16 23:48:32 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,23 +18,19 @@ isSigned(false),
 gradeRequiredToSign(gradeToSign),
 gradeRequiredToExecute(gradeToExecute)
 {
-	std::cout << "AForm Constructor called" << std::endl;
 	if (gradeToSign < 1 || gradeToExecute < 1)
 		throw AForm::GradeTooHighException();
 	if (gradeToSign > 150 || gradeToExecute > 150)
 		throw AForm::GradeTooLowException();
 }
 
-AForm::~AForm()
-{
-	std::cout << "AForm Destructor called" << std::endl;
-}
+AForm::~AForm() {}
 
 AForm::AForm(const AForm& other) : name(other.name), isSigned(other.isSigned),
 gradeRequiredToSign(other.gradeRequiredToSign),
 gradeRequiredToExecute(other.gradeRequiredToExecute)
 {
-	// std::cout "AForm Copy Constructor called" << std::endl;
+	std::cout << "AForm Copy Constructor called" << std::endl;
 }
 
 AForm&	AForm::operator=(const AForm& other)
@@ -43,7 +39,6 @@ AForm&	AForm::operator=(const AForm& other)
 	if (this != & other)
 	{
 		this->isSigned = other.isSigned;
-		//je copie pas les const
 	}
 	return (*this);
 }

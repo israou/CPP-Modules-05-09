@@ -6,22 +6,16 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/15 00:36:49 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/15 03:31:43 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/16 23:09:56 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "RobotomyRequestForm.hpp"
 
 RobotomyRequestForm::RobotomyRequestForm(const std::string& target) : AForm("Robotomy Request", signGrade, execGrade),
-target(target)
-{
-	std::cout << "ROBOTOMYREQUESTFORM CONSTRUCTOR CALLED" << std::endl;
-}
+target(target) {}
 
-RobotomyRequestForm::~RobotomyRequestForm()
-{
-	std::cout << "ROBOTOMY DESTRUCTOR CALLED" << std::endl;
-}
+RobotomyRequestForm::~RobotomyRequestForm() {}
 
 RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm& other) : AForm(other),
 target(other.target)

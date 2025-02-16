@@ -6,26 +6,20 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/15 04:13:29 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/15 04:24:10 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/16 23:41:07 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Intern.hpp"
 
-Intern::Intern()
-{
-	std::cout << "INTERN CONSTRUCTOR CALLED" << std::endl;
-}
+Intern::Intern() {}
 
 Intern::Intern(const Intern& other)
 {
 	std::cout << "INTERN COPY CONSTRUCTOR CALLED" << std::endl;
 }
 
-Intern::~Intern()
-{
-	std::cout << "INTERN DESTRUCTOR CALLED" << std::endl;
-}
+Intern::~Intern() {}
 
 Intern&	Intern::operator=(const Intern& other)
 {
@@ -42,10 +36,9 @@ AForm* Intern::makeForm(std::string formName, std::string target)
 		 "presidential pardon"
 	};
 
-	//index pour quel formulaire créer
 	int formIndex = -1;
 
-	for (int i = 0; i < 3; i++) //cherche le type de formulaire demandé
+	for (int i = 0; i < 3; i++)
 	{
 		 if (formName == formTypes[i])
 		 {
@@ -53,8 +46,6 @@ AForm* Intern::makeForm(std::string formName, std::string target)
 			break;
 		 }
 	}
-
-	//crée le formulaire approprié
 	AForm* form = NULL;
 	switch (formIndex)
 	{
@@ -68,8 +59,7 @@ AForm* Intern::makeForm(std::string formName, std::string target)
 			form = new PresidentialPardonForm(target);
 			break;
 		 default:
-			std::cout << "Error: Form type \"" << formName << "\" doesn't exist" << std::endl;
-			return NULL;
+			throw std::runtime_error("Error: Form type \"" + formName + "\" doesn't exist");
 	}
 	std::cout << "Intern creates " << formName << std::endl;
 	return (form);

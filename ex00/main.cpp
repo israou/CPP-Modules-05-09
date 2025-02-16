@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/13 00:59:04 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/13 02:01:42 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/17 00:11:47 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int main()
 	try
 	{
 		std::cout << "\n Test 1 :::: CONSTRUCTION NORMALE ::::" << std::endl;
-		Bureaucrat b1("Robio", 100);
+		Bureaucrat b1("Robio", 1);
 		std::cout << b1 << std::endl;
 
 		std::cout << "\n Test 2 :::: INCREMENTATION/DECREMENTATION ::::" << std::endl;

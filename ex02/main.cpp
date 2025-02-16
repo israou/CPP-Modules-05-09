@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/14 22:55:40 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/15 04:03:06 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/16 23:06:16 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ int main()
 {
 	try
 	{
-		// Test Shrubbery Creation
 		std::cout << "\n=== Test ShrubberyCreationForm ===" << std::endl;
 		Bureaucrat bob("Bob", 140);
 		Bureaucrat jim("Jim", 130);
@@ -28,19 +27,21 @@ int main()
 
 		std::cout << shrub << std::endl;
 		bob.signAForm(shrub);
-		jim.executeForm(shrub);
+		jim.executeAForm(shrub);
 
-		// Test Robotomy Request
 		std::cout << "\n\n=== Test RobotomyRequestForm ===" << std::endl;
 		Bureaucrat alice("Alice", 40);
 		RobotomyRequestForm robot("Bender");
 
 		std::cout << robot << std::endl;
 		alice.signAForm(robot);
-		alice.executeForm(robot);
-		alice.executeForm(robot);
+		alice.executeAForm(robot);
+		std::cout << "\n=====fail====" << std::endl;
+		Bureaucrat lol("LOLL", 100);
+		RobotomyRequestForm ouissam("ouissamm");
+		lol.signAForm(ouissam);
+		lol.executeAForm(ouissam);
 
-		// // Test Presidential Pardon
 		std::cout << "\n\n=== Test PresidentialPardonForm ===" << std::endl;
 		Bureaucrat president("President", 1);
 		Bureaucrat minister("Minister", 20);
@@ -48,8 +49,8 @@ int main()
 
 		std::cout << pardon << std::endl;
 		minister.signAForm(pardon);
-		minister.executeForm(pardon);
-		president.executeForm(pardon);
+		minister.executeAForm(pardon);
+		president.executeAForm(pardon);
 	}
 	catch(const std::exception& e)
 	{

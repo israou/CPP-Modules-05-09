@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/14 22:55:40 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/15 04:30:32 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/17 00:19:10 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,28 +17,40 @@ int main()
 {
 	try
 	{
-		Intern someRandomIntern;
+		Intern Intern;
 		Bureaucrat boss("Boss", 1);
 
-		AForm* form1 = someRandomIntern.makeForm("robotomy request", "Bender");
+		AForm* form1 = Intern.makeForm("robotomy request", "ROBS");
 		if (form1)
 		{
 			boss.signAForm(*form1);
-			boss.executeForm(*form1);
+			boss.executeAForm(*form1);
 			delete form1;
 		}
 
-		AForm* form2 = someRandomIntern.makeForm("invalid form", "target");
-		if (form2)
-			delete form2;
 
-		AForm* form3 = someRandomIntern.makeForm("presidential pardon", "Alice");
+		AForm* form4 = Intern.makeForm("shrubbery creation", "Robio");
+		if (form4)
+		{
+			boss.signAForm(*form4);
+			boss.executeAForm(*form4);
+			delete form1;
+		}
+
+
+		std::cout << "\n====Test presidential pardon" << std::endl;
+		AForm* form3 = Intern.makeForm("presidential pardon", "Alice");
 		if (form3)
 		{
 			boss.signAForm(*form3);
-			boss.executeForm(*form3);
+			boss.executeAForm(*form3);
 			delete form3;
 		}
+
+		std::cout << "\n====Test of invalid form=====" << std::endl;
+		AForm* form2 = Intern.makeForm("invalid form", "target");
+		if (form2)
+			delete form2;
 	}
 	catch(const std::exception& e)
 	{

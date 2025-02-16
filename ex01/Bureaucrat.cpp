@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/12 20:55:44 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/14 02:56:52 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/16 22:47:08 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 Bureaucrat::Bureaucrat(const std::string& name, int grade) : name(name)
 {
-	std::cout << "Bureaucrat Consructor called !" << std::endl;
+	// std::cout << "Bureaucrat Consructor called !" << std::endl;
 
 	if (grade < 1)
 		throw Bureaucrat::GradeTooHighException();
@@ -25,14 +25,12 @@ Bureaucrat::Bureaucrat(const std::string& name, int grade) : name(name)
 
 Bureaucrat::~Bureaucrat()
 {
-	std::cout << "Bureaucrat Destructor called !" << std::endl;
+	// std::cout << "Bureaucrat Destructor called !" << std::endl;
 }
 
 Bureaucrat::Bureaucrat(const Bureaucrat& other) : name(other.name), grade(other.grade)
 {
 	std::cout << "Bureaucrat copy constructor called !" << std::endl;
-	// this->name = other.name;
-	// this->grade = other.grade;
 }
 
 Bureaucrat&	Bureaucrat::operator=(const Bureaucrat& other)

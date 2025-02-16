@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/14 23:14:29 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/15 03:26:16 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/16 22:58:59 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,3 +45,6 @@ class	ShrubberyCreationForm : public AForm
 
 //avec destructeur virtuel :
 	// Appelle d'abord le destructeur de ShrubberyCreationForm, puis celui de AForm
+//pas besoin de redeclarer la fonction de surchaarge d operateur <<
+//le compilateur utilise automatiquement l'opérateur << défini pour AForm car ShrubberyCreationForm est un AForm
+//C'est un des avantages de l'héritage : tous les formulaires peuvent utiliser l'affichage défini dans la classe de base AForm

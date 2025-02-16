@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/12 20:55:44 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/13 01:33:58 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/16 22:21:41 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,8 +31,6 @@ Bureaucrat::~Bureaucrat()
 Bureaucrat::Bureaucrat(const Bureaucrat& other) : name(other.name), grade(other.grade)
 {
 	std::cout << "Bureaucrat copy constructor called !" << std::endl;
-	// this->name = other.name;
-	// this->grade = other.grade;
 }
 
 Bureaucrat&	Bureaucrat::operator=(const Bureaucrat& other)
@@ -80,5 +78,5 @@ const char* Bureaucrat::GradeTooLowException::what() const throw()
 std::ostream& operator<<(std::ostream& out, const Bureaucrat& bureaucrat)
 {
 	out << bureaucrat.getName() << ", bureaucrat grade " << bureaucrat.getGrade();
-	return out;
+	return (out);
 }

@@ -33,3 +33,9 @@ class	Intern
 // On inclut tous les types de formulaires car on va en avoir besoin
 // La classe est très simple, sans attributs privés
 // La fonction makeForm retourne un AForm*
+
+//Au lieu de créer les formulaires directement
+// RobotomyRequestForm form("Bender");  // Avant
+// On les crée via le stagiaire
+// Intern stagiaire;
+// AForm* form = stagiaire.makeForm("robotomy request", "Bender");

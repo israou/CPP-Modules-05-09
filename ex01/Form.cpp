@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/14 02:01:22 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/14 22:36:15 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/16 22:47:19 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ isSigned(false),
 gradeRequiredToSign(gradeToSign),
 gradeRequiredToExecute(gradeToExecute)
 {
-	std::cout << "Form Constructor called" << std::endl;
+	// std::cout << "Form Constructor called" << std::endl;
 	if (gradeToSign < 1 || gradeToExecute < 1)
 		throw Form::GradeTooHighException();
 	if (gradeToSign > 150 || gradeToExecute > 150)
@@ -27,14 +27,14 @@ gradeRequiredToExecute(gradeToExecute)
 
 Form::~Form()
 {
-	std::cout << "Form Destructor called" << std::endl;
+	// std::cout << "Form Destructor called" << std::endl;
 }
 
 Form::Form(const Form& other) : name(other.name), isSigned(other.isSigned),
 gradeRequiredToSign(other.gradeRequiredToSign),
 gradeRequiredToExecute(other.gradeRequiredToExecute)
 {
-	// std::cout "Form Copy Constructor called" << std::endl;
+	std::cout << "Form Copy Constructor called" << std::endl;
 }
 
 Form&	Form::operator=(const Form& other)
@@ -63,13 +63,6 @@ int	Form::getGradeRequiredToExecute()const
 	return (this->gradeRequiredToExecute);
 }
 
-void	Form::beSigned(const Bureaucrat& bureaucrat)
-{
-	if (bureaucrat.getGrade() > this->getGradeRequiredToSign())
-		throw Form::GradeTooLowException();
-	this->isSigned = true;
-}
-
 const char* Form::GradeTooHighException::what() const throw()
 {
 	return ("Grade too high for form");
@@ -83,6 +76,13 @@ const char* Form::GradeTooLowException::what() const throw()
 const std::string& Form::getName()const
 {
 	return (this->name);
+}
+
+void	Form::beSigned(const Bureaucrat& bureaucrat)
+{
+	if (bureaucrat.getGrade() > this->getGradeRequiredToSign())
+		throw Form::GradeTooLowException();
+	this->isSigned = true;
 }
 
 std::ostream& operator<<(std::ostream& out, const Form& form)

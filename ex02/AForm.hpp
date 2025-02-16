@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/14 22:43:18 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/15 03:36:29 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/16 23:13:12 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ class	AForm
 		int getGradeRequiredToSign() const;
 		int getGradeRequiredToExecute() const;
 		void beSigned(const Bureaucrat& bureaucrat);
-		virtual void execute(Bureaucrat const & executor) const = 0;//fct virtual pure qui rend AForm abstraite
+		virtual void execute(Bureaucrat const & executor) const = 0;
 		class GradeTooHighException : public std::exception
 		{
 			public:
@@ -59,3 +59,6 @@ std::ostream& operator<<(std::ostream& out, const AForm& form);
 //cela a rendu la classe abstraite ce qui signifie que :
 //on ne peut pas creer directement un aform
 // /toutes les classes qui heritent de AForm doivent implementer execute
+////j ai changé FORM a AForm partout
+//j ai ajouté une nouvelle fct : executeForm()
+//qui permet d exxecuter un formulaire 

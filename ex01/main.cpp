@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/14 02:57:39 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/14 22:40:06 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/16 22:45:38 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,13 @@ int main()
 {
 	try
 	{
-		std::cout << "====== CREATION D'UN FORMULAIRE NORMAL ======" << std::endl;
+		std::cout << "\n\t\t*******Test de la validité des grades*******" << std::endl;
+		std::cout << "\n\t\t====== CREATION D'UN FORMULAIRE NORMAL ======" << std::endl;
 		Form f1("permis de conduire", 50, 30);
 		std::cout << f1 << std::endl;
 
 
-		std::cout << "====== TEST 2: FORMULAIRE AVEC GRADE INVALIDE =======" << std::endl;
+		std::cout << "\t\t====== TEST 2: FORMULAIRE AVEC GRADE INVALIDE =======" << std::endl;
 		Form f2("Invalid form", 0, 30);
 
 	}
@@ -33,7 +34,8 @@ int main()
 
 	try
 	{
-		std::cout << "\n====== TEST 3: SIGNATURE AVEC GRADE SUFFISANT ======" << std::endl;
+		std::cout << "\n\t\t*******Test avec comparaison avec le bureaucrat*******" << std::endl;
+		std::cout << "\n\t\t====== TEST 3: SIGNATURE AVEC GRADE SUFFISANT ======" << std::endl;
 		Bureaucrat b1("ROBIO", 45);
 		Form f3("Demande de vacances", 50, 30);
 
@@ -42,7 +44,7 @@ int main()
 		std::cout << "etat apres signature : " << f3 << std::endl;
 
 
-		std::cout << "\n====== TEST 4 : SIGNATURE AVEC GRADE INSUFFISANT ======" << std::endl;
+		std::cout << "\n\t\t====== TEST 4 : SIGNATURE AVEC GRADE INSUFFISANT ======" << std::endl;
 		Bureaucrat b2("GUEPS", 100);
 		Form f4("Document top secret", 20, 10);
 
@@ -56,15 +58,15 @@ int main()
 		std::cout << "Exception caught: " << e.what() << std::endl;
 	}
 
-	try
-	{
-		std::cout << "\n====== TEST 5: CREATION AVEC GRADE TROP BAS =======" << std::endl;
-		Form f5("Formulaire invalide", 151, 30);
-	}
-	catch (const std::exception& e)
-	{
-		std::cout << "Exception caught: " << e.what() << std::endl;
-	}
+	// try
+	// {
+	// 	std::cout << "\n====== TEST 5: CREATION AVEC GRADE TROP BAS =======" << std::endl;
+	// 	Form f5("Formulaire invalide", 151, 30);
+	// }
+	// catch (const std::exception& e)
+	// {
+	// 	std::cout << "Exception caught: " << e.what() << std::endl;
+	// }
 	return (0);
 }
 

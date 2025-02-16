@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/14 22:52:37 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/15 03:50:48 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/16 23:33:04 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,6 @@
 
 Bureaucrat::Bureaucrat(const std::string& name, int grade) : name(name)
 {
-	std::cout << "Bureaucrat Consructor called !" << std::endl;
-
 	if (grade < 1)
 		throw Bureaucrat::GradeTooHighException();
 	if (grade > 150)
@@ -23,22 +21,17 @@ Bureaucrat::Bureaucrat(const std::string& name, int grade) : name(name)
 	this->grade = grade;
 }
 
-Bureaucrat::~Bureaucrat()
-{
-	std::cout << "Bureaucrat Destructor called !" << std::endl;
-}
+Bureaucrat::~Bureaucrat() {}
 
 Bureaucrat::Bureaucrat(const Bureaucrat& other) : name(other.name), grade(other.grade)
 {
 	std::cout << "Bureaucrat copy constructor called !" << std::endl;
-	// this->name = other.name;
-	// this->grade = other.grade;
 }
 
 Bureaucrat&	Bureaucrat::operator=(const Bureaucrat& other)
 {
 	std::cout << "Copy assignment called!" << std::endl;
-	if (this != &other)//name const on peut pas le modifier
+	if (this != &other)
 		this->grade = other.grade;
 	return (*this);
 }
@@ -97,11 +90,11 @@ void Bureaucrat::signAForm(AForm& form)
 	}
 }
 
-void Bureaucrat::executeForm(AForm const & form) const
+void Bureaucrat::executeAForm(AForm const & form) const
 {
 	try
 	{
-		form.execute(*this);//essaie d executer le formulaire
+		form.execute(*this);
 		std::cout << this->getName() << " executed " << form.getName() << std::endl;
 	}
 	catch (const std::exception& e)

@@ -14,7 +14,7 @@
 #define ROBOTOMYREQUESSTFORM_HPP
 
 #include "AForm.hpp"
-#include <cstdlib> //pour rand()
+#include <cstdlib>
 
 class	RobotomyRequestForm : public AForm
 {
