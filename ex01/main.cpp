@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 02:18:44 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/26 03:04:49 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/26 22:51:47 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,49 +18,41 @@ int main()
 	original->id = 42;
 	original->name = "ROBIO";
 
-	// Affichage des valeurs originales
 	std::cout << "Original Data:" << std::endl;
 	std::cout << "Address: " << original << std::endl;
 	std::cout << "ID: " << original->id << std::endl;
 	std::cout << "Name: " << original->name << std::endl;
 
-	// Sérialisation
 	uintptr_t serialized = Serializer::serialize(original);
 	std::cout << "\nSerialized value (uintptr_t): " << serialized << std::endl;
 
-	// Désérialisation
 	Data* deserialized = Serializer::deserialize(serialized);
 
-	// Vérification
 	std::cout << "\nDeserialized Data:" << std::endl;
 	std::cout << "Address: " << deserialized << std::endl;
 	std::cout << "ID: " << deserialized->id << std::endl;
 	std::cout << "Name: " << deserialized->name << std::endl;
 
-	// Vérification de l'identité
 	if (original == deserialized)
 	{
 		std::cout << "\nSuccess: Original and deserialized pointers are identical!" << std::endl;
-	} else
+	}
+	else
 	{
 		std::cout << "\nError: Pointers don't match!" << std::endl;
 	}
-
 
 	std::cout << "\n=== TEST 2: Pointeur nul ===" << std::endl;
 
 	Data* nullPtr = NULL;
 	std::cout << "Original null pointer: " << nullPtr << std::endl;
 
-	// Sérialisation du pointeur nul
 	uintptr_t serializedNull = Serializer::serialize(nullPtr);
 	std::cout << "Serialized null value: " << serializedNull << std::endl;
 
-	// Désérialisation (devrait afficher un avertissement)
 	Data* deserializedNull = Serializer::deserialize(serializedNull);
 	std::cout << "Deserialized null pointer: " << deserializedNull << std::endl;
 
-	// Vérification de l'identité pour le pointeur nul
 	if (nullPtr == deserializedNull)
 	{
 		std::cout << "Success: Original and deserialized null pointers are identical!" << std::endl;

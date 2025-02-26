@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 03:20:59 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/02/26 03:43:06 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/02/26 22:54:03 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,15 +70,12 @@ void identify(Base& p)
 	try
 	{
 		A& a = dynamic_cast<A&>(p);
-		(void)a;  // Pour éviter le warning de variable non utilisée
+		(void)a;
 		std::cout << "A" << std::endl;
 		return ;
 	}
 	catch (std::bad_cast&)
-	{
-		// Ce n'est pas un A, continuons
-	}
-
+	{}
 	try
 	{
 		B& b = dynamic_cast<B&>(p);
@@ -87,9 +84,7 @@ void identify(Base& p)
 		return ;
 	}
 	catch (std::bad_cast&)
-	{
-		// Ce n'est pas un B, continuons
-	}
+	{}
 
 	try
 	{
