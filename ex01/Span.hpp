@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/06 02:32:11 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/03/06 02:39:55 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/03/06 02:41:55 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,9 +29,9 @@ class	Span
 		Span &operator=(const Span & other);
 		~Span();
 
-		void	addNumber(int number);
-		int		shortestSpan() const;
-		int		longestSpan() const;
+		void	addNumber(int number);//ajouter un seul nbre a la span
+		int		shortestSpan() const;//la plus petite distance entre les nbres stockés
+		int		longestSpan() const;//la plus grande distance entre les nbres stockés
 
 		//methodes pour ajouter plusieurs nombres via des iterateurs
 		template <typename Iterator>

@@ -1,4 +1,4 @@
-NAME = Span
+NAME = ex01
 
 CPP = c++
 
