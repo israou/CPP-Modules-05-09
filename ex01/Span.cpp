@@ -14,6 +14,7 @@
 
 Span::Span() : _N(0)
 {
+	_numbers.reserve(_N);
 	std::cout << "Default constructor called" << std::endl;
 }
 
