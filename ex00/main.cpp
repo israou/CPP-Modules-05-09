@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/06 01:11:05 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/03/06 01:22:40 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/03/08 23:35:58 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,6 @@ int main()
 	{
 		std::cout << "Exception caught: " << e.what() << std::endl;
 	}
-
-	//test w list
 
 	std::list<int> lst;
 	for (int i = 0; i < 10; i++)

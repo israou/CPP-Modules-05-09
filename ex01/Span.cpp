@@ -6,22 +6,17 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/07 01:17:06 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/03/07 02:42:01 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/03/08 23:22:38 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Span.hpp"
 
-Span::Span() : _N(0)
-{
-	_numbers.reserve(_N);
-	std::cout << "Default constructor called" << std::endl;
-}
+Span::Span() : _N(0) {}
 
 Span::Span(unsigned int N) : _N(N)
 {
-	std::cout << "constructor w' parameters called" << std::endl;
-	// _numbers.reserve(N);//reserver la memoire pour eviter une reallocation
+	_numbers.reserve(N);
 }
 
 Span	&Span::operator=(const Span& other)
@@ -34,16 +29,13 @@ Span	&Span::operator=(const Span& other)
 	return (*this);
 }
 
-Span::Span(const Span &other) : _N(other._N), _numbers(other._numbers)
-{
-	std::cout << "copy constructor called" << std::endl;
-}
+Span::Span(const Span &other) : _N(other._N), _numbers(other._numbers) {}
 
 void	Span::addNumber(int number)
 {
 	if (_numbers.size() >= _N)
 		throw (std::out_of_range("Span is already full"));
-	_numbers.push_back(number);//ajouter le nbre a la fin du conteneur
+	_numbers.push_back(number);
 }
 
 int	Span::shortestSpan() const
@@ -51,7 +43,6 @@ int	Span::shortestSpan() const
 	if (_numbers.size() <= 1)
 		throw (std::logic_error("Need at least 2 numbers to find a Span"));
 
-	//creer une copie triée pour faciliter la recherche du plus petit
 	std::vector<int> sorted(_numbers);
 	std::sort(sorted.begin(), sorted.end());
 
@@ -64,9 +55,6 @@ int	Span::shortestSpan() const
 	}
 	return (minSpan);
 }
-//je trie d'abord les nombres (pour faciliter la recherche)
-//je parcours le tableau trié en calculant l'écart entre chaque paire de nombres consécutifs
-//je garde l'écart minimum trouvé
 
 int Span::longestSpan() const
 {
@@ -76,11 +64,5 @@ int Span::longestSpan() const
 			*std::min_element(_numbers.begin(), _numbers.end()));
 
 }
-// On utilise les fonctions de la STL std::max_element et std::min_element qui retournent des itérateurs
-// On déréférence ces itérateurs avec * pour obtenir les valeurs
-// On calcule simplement la différence max - min
 
-Span::~Span()
-{
-	std::cout << "destructor called" << std::endl;
-}
+Span::~Span() {}
