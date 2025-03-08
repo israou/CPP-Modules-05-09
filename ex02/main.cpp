@@ -46,8 +46,6 @@ int	main()
 		++it;
 	}
 
-	std::stack<int> s(mstack);
-
 	// Compare with std::list
 	std::cout << "\n=== Testing std::list for comparison ===" << std::endl;
 	std::list<int> lst;
@@ -79,7 +77,21 @@ int	main()
 		++lst_it;
 	}
 
-	return 0;
+
+	std::cout << "\n=== Testing reverse iterators ===" << std::endl;
+	MutantStack<int>::reverse_iterator rit = mstack.rbegin();
+	MutantStack<int>::reverse_iterator rite = mstack.rend();
+
+	++rit;
+	--rit;
+
+	std::cout << "Elements in reverse order:" << std::endl;
+	while (rit != rite)
+	{
+		std::cout << *rit << std::endl;
+		++rit;
+	}
+	return (0);
 }
 
 
