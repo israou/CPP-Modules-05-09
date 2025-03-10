@@ -7,7 +7,7 @@ CFLAGS = -Wall -Wextra -Werror -std=c++98
 RM = rm -f
 
 SRC =	main.cpp \
-		ExchangeBitcoin.cpp
+		BitcoinExchange.cpp
 
 OBJ = $(SRC:.cpp=.o)
 
@@ -17,7 +17,7 @@ $(NAME): $(OBJ)
 	@($(CPP) $(OBJ) $(CFLAGS) -o $(NAME))
 	@echo "✅ $(NAME) is ready !"
 
-%.o : %.cpp ExchangeBitcoin.hpp
+%.o : %.cpp BitcoinExchange.hpp
 	@($(CPP) $(CFLAGS) -c $< -o $@)
 
 clean:
