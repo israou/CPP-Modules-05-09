@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 01:00:03 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/03/11 01:08:30 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/03/11 04:44:38 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,12 +25,12 @@ RPN& RPN::operator=(const RPN& other)
 	return *this;
 }
 
-int RPN::isOperation(char c) const
+bool RPN::isOperator(char c) const
 {
-	retrun (c == '+' || c == '-' || c == '*' || c == '/');
+	return (c == '+' || c == '-' || c == '*' || c == '/');
 }
 
-int	RPN::perforformOperation(char op, int a, int b) const
+int	RPN::performOperation(char op, int a, int b) const
 {
 	switch (op)
 	{
@@ -59,14 +59,25 @@ int RPN::evaluate(const std::string& expression)
 		char token = expression[i];
 		if (isspace(token))
 			continue ;
-		if (is_digit(token))
+		if (isdigit(token))
 		{
-			_stack.push(token - '0');
+			_stack.push(token - 48);
 		}
 		else if (isOperator(token))
 		{
 			if (_stack.size() < 2)
+			{
 				throw InvalidExpressionException();
+			}
+			int a = _stack.top(); _stack.pop();
+			int b = _stack.top(); _stack.pop();
+			_stack.push(performOperation(token, b, a));//effectuer l operation et pousser le resultat sur la pile
 		}
+		else
+			throw InvalidExpressionException();
 	}
+	if (_stack.size() != 1)
+		throw InvalidExpressionException();
+	return (_stack.top());
 }
+
