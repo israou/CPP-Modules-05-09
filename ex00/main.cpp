@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/10 01:13:47 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/03/10 01:14:03 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/03/13 00:57:44 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,24 +14,23 @@
 
 int main(int ac, char **av)
 {
-    if (ac != 2)
-    {
-        std::cout << "Error: could not open file." << std::endl;
-        return (1);
-    }
+	if (ac != 2)
+	{
+		std::cout << "Error: could not open file." << std::endl;
+		return (1);
+	}
 
-    try
-    {
-        BitcoinExchange exchange("data.csv");
-        exchange.processInputFile(av[1]);
-    }
-    catch (const std::exception& e)
-    {
-        std::cout << e.what() << std::endl;
-        return (1);
-    }
-
-    return 0;
+	try
+	{
+		BitcoinExchange exchange("data.csv");
+		exchange.processInputFile(av[1]);
+	}
+	catch (const std::exception& e)
+	{
+		std::cout << e.what() << std::endl;
+		return (1);
+	}
+	return 0;
 }
 
 // Fichier data.csv : C'est ta base de données de référence qui contient l'historique des taux de change Bitcoin (date,taux).
