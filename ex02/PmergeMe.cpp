@@ -49,6 +49,7 @@ bool	PmergeMe::isValidNumber(const std::string& s) const
 
 void PmergeMe::parseInput(int ac, char **av)
 {
+    std::vector<int> uniqueValues;
 	for (int i = 1; i < ac; i++)
 	{
 		std::string arg = av[i];
@@ -57,6 +58,12 @@ void PmergeMe::parseInput(int ac, char **av)
 			throw InvalidInputException();
 		}
 		int num = atoi(arg.c_str());
+        for (size_t j = 0; j < uniqueValues.size(); j++)
+        {
+            if (uniqueValues[j] == num)
+                throw DuplicateValuesException();
+        }
+        uniqueValues.push_back(num);
 		_vec.push_back(num);
 		_deq.push_back(num);
 	}
@@ -360,7 +367,14 @@ void PmergeMe::process(int argc, char **argv) {
 				  << std::fixed << std::setprecision(5) << _vecTime << " us" << std::endl;
 		std::cout << "Time to process a range of " << _deq.size() << " elements with std::deque : "
 				  << std::fixed << std::setprecision(5) << _deqTime << " us" << std::endl;
-	} catch (std::exception& e) {
+	}
+    catch (const DuplicateValuesException& e)
+    {
+        std::cerr << e.what() << std::endl;
+        throw;
+    }
+    catch (std::exception& e)
+    {
 		std::cerr << e.what() << std::endl;
 		throw;
 	}
