@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 01:04:48 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/03/15 04:44:16 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/03/15 05:14:42 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,14 +58,8 @@ void	PmergeMe::parseInput(int ac, char **av)
 			throw InvalidInputException();
 		}
 		int num = atoi(arg.c_str());
-	// for (size_t j = 0; j < uniqueValues.size(); j++)
-	// {
-	// 	if (uniqueValues[j] == num)
-	// 	throw DuplicateValuesException();
-	// }
-	// uniqueValues.push_back(num);
-	_vec.push_back(num);
-	_deq.push_back(num);
+		_vec.push_back(num);
+		_deq.push_back(num);
 	}
 }
 
@@ -113,7 +107,7 @@ void PmergeMe::fordJohnsonSortVector()
 	if (_vec.size() <= 1)
 		return ;
 
-	// Étape 1: Division en paires
+	//etape 1: Division en paires
 	std::vector<std::pair<int, int> > pairs;
 
 	for (size_t i = 0; i < _vec.size() - 1; i += 2)
@@ -124,14 +118,14 @@ void PmergeMe::fordJohnsonSortVector()
 			pairs.push_back(std::make_pair(_vec[i + 1], _vec[i]));
 	}
 
-	// Gérer l'élément non apparié s'il y en a un
+	//gérer l'élément non apparié s'il y en a un
 	int unpaired = -1;
 	if (_vec.size() % 2 != 0)
 	{
 		unpaired = _vec[_vec.size() - 1];
 	}
 
-	// Étape 2: Trier récursivement les grands éléments
+	//etape 2: Trier récursivement les grands éléments
 	if (pairs.size() > 1)
 	{
 		std::vector<std::pair<int, int> > sortedPairs = pairs;//copie du vecteur de pairs
@@ -141,7 +135,6 @@ void PmergeMe::fordJohnsonSortVector()
 		{
 			std::pair<int, int> key = sortedPairs[i];//la paire courante
 			int j = i - 1;//j pointe vers l element precedent
-			std::cout << "[" << key.first << ", " << key.second << "]" << std::endl;
 			while (j >= 0 && sortedPairs[j].first > key.first)
 			{
 				sortedPairs[j + 1] = sortedPairs[j];
@@ -149,11 +142,10 @@ void PmergeMe::fordJohnsonSortVector()
 			}
 			sortedPairs[j + 1] = key;
 		}
-
 		pairs = sortedPairs;
 	}
 
-	// Étape 3: Construire la chaîne principale avec les grands éléments
+	//etape 3: Construire la chaîne principale avec les grands éléments
 	std::vector<int> mainChain;
 	std::vector<int> pendingElements;
 
@@ -163,8 +155,8 @@ void PmergeMe::fordJohnsonSortVector()
 		pendingElements.push_back(pairs[i].second);
 	}
 
-	// Étape 4: Insertion des éléments petits dans la chaîne principale
-	// Utilisation de la séquence de Jacobsthal pour déterminer l'ordre d'insertion
+	//etape 4: Insertion des éléments petits dans la chaîne principale
+	//utilisation de la séquence de Jacobsthal pour déterminer l'ordre d'insertion
 	std::vector<int> jacobsthalIndices = generateJacobsthalSequence(pendingElements.size());
 	std::vector<int> insertionOrder;//ordre final des indices d insertion
 
@@ -176,8 +168,7 @@ void PmergeMe::fordJohnsonSortVector()
 			insertionOrder.push_back(index);
 		}
 	}
-
-	// Compléter l'ordre d'insertion pour tous les éléments
+	//compléter l'ordre d'insertion pour tous les éléments
 	for (size_t i = 0; i < pendingElements.size(); i++)
 	{
 		if (std::find(insertionOrder.begin(), insertionOrder.end(), i) == insertionOrder.end())
@@ -188,13 +179,11 @@ void PmergeMe::fordJohnsonSortVector()
 		//std::find(...) == insertionOrder.end(): l'indice n'a pas déjà été ajouté à insertionOrder
 		//std::find cherche index dans insertionOrder et retourne un itérateur pointant vers cet élément s'il le trouve, ou vers end() s'il ne le trouve pas
 	}
-
-	// Insérer les éléments selon l'ordre défini
+	//insérer les éléments selon l'ordre défini
 	for (size_t i = 0; i < insertionOrder.size(); i++)
 	{
 		int element = pendingElements[insertionOrder[i]];
-
-		// Recherche binaire pour trouver la position d'insertion
+		//recherche binaire pour trouver la position d'insertion
 		int low = 0;
 		int high = mainChain.size() - 1;
 		int mid;
@@ -208,11 +197,10 @@ void PmergeMe::fordJohnsonSortVector()
 		}
 		mainChain.insert(mainChain.begin() + low, element);
 	}
-
-	// Insérer l'élément non apparié s'il existe
+	//insérer l'élément non apparié s'il existe
 	if (unpaired != -1)
 	{
-		// Recherche binaire pour l'élément non apparié
+		//recherche binaire pour l'élément non apparié
 		int low = 0;
 		int high = mainChain.size() - 1;
 		int mid;
@@ -234,11 +222,7 @@ void PmergeMe::fordJohnsonSortDeque()
 {
 	if (_deq.size() <= 1)
 		return ;
-
-	// L'implémentation est similaire à celle pour vector
-	// Étape 1: Division en paires
 	std::deque<std::pair<int, int> > pairs;
-
 	for (size_t i = 0; i < _deq.size() - 1; i += 2)
 	{
 		if (_deq[i] > _deq[i + 1])
@@ -246,20 +230,14 @@ void PmergeMe::fordJohnsonSortDeque()
 		else
 			pairs.push_back(std::make_pair(_deq[i + 1], _deq[i]));
 	}
-
-	// Gérer l'élément non apparié s'il y en a un
 	int unpaired = -1;
 	if (_deq.size() % 2 != 0)
 	{
 		unpaired = _deq[_deq.size() - 1];
 	}
-
-	// Étape 2: Trier récursivement les grands éléments
 	if (pairs.size() > 1)
 	{
 		std::deque<std::pair<int, int> > sortedPairs = pairs;
-
-		// Tri des grands éléments en utilisant insertion sort pour simplifier
 		for (size_t i = 1; i < sortedPairs.size(); i++)
 		{
 			std::pair<int, int> key = sortedPairs[i];
@@ -275,8 +253,6 @@ void PmergeMe::fordJohnsonSortDeque()
 
 		pairs = sortedPairs;
 	}
-
-	// Étape 3: Construire la chaîne principale avec les grands éléments
 	std::deque<int> mainChain;
 	std::deque<int> pendingElements;
 
@@ -285,16 +261,14 @@ void PmergeMe::fordJohnsonSortDeque()
 		mainChain.push_back(pairs[i].first);
 		pendingElements.push_back(pairs[i].second);
 	}
-
-	// Étape 4: Insertion des éléments petits dans la chaîne principale
-	// Utilisation de la séquence de Jacobsthal pour déterminer l'ordre d'insertion
 	std::vector<int> jacobsthalIndices = generateJacobsthalSequence(pendingElements.size());
 	std::vector<int> insertionOrder;
 
 	for (size_t i = 0; i < jacobsthalIndices.size() && i < pendingElements.size(); i++)
 	{
-		size_t index = jacobsthalIndices[i] - 1; // -1 car les indices commencent à 0
-		if (index < pendingElements.size()) {
+		size_t index = jacobsthalIndices[i] - 1;
+		if (index < pendingElements.size())
+		{
 			bool found = false;
 			for (size_t j = 0; j < insertionOrder.size(); j++)
 			{
@@ -310,8 +284,6 @@ void PmergeMe::fordJohnsonSortDeque()
 			}
 		}
 	}
-
-	// Compléter l'ordre d'insertion pour tous les éléments
 	for (size_t i = 0; i < pendingElements.size(); i++)
 	{
 		bool found = false;
@@ -328,13 +300,9 @@ void PmergeMe::fordJohnsonSortDeque()
 			insertionOrder.push_back(i);
 		}
 	}
-
-	// Insérer les éléments selon l'ordre défini
 	for (size_t i = 0; i < insertionOrder.size(); i++)
 	{
 		int element = pendingElements[insertionOrder[i]];
-
-		// Recherche binaire pour trouver la position d'insertion
 		int low = 0;
 		int high = mainChain.size() - 1;
 		int mid;
@@ -348,14 +316,10 @@ void PmergeMe::fordJohnsonSortDeque()
 			else
 				high = mid - 1;
 		}
-
 		mainChain.insert(mainChain.begin() + low, element);
 	}
-
-	// Insérer l'élément non apparié s'il existe
 	if (unpaired != -1)
 	{
-		// Recherche binaire pour l'élément non apparié
 		int low = 0;
 		int high = mainChain.size() - 1;
 		int mid;
