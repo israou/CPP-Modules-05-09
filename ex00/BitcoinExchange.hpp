@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/10 01:13:05 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/03/13 00:57:04 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/03/15 23:14:03 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
 class	BitcoinExchange
 {
 	private :
-		std::map<std::string, float> _data;//conteneur qui stocke les elements formés d une clé et d'une valeur
+		std::map<std::string, float> _data;
 		bool isValidDate(const std::string &date) const;
 		bool isValidValue(const float &value) const;
 		bool isValidInputFormat(const std::string& line, std::string& date, std::string& valueStr) const;
@@ -36,7 +36,6 @@ class	BitcoinExchange
 		float getExchangeRate(const std::string& date) const;
 		void processInputFile(const std::string& filename) const;
 
-		//nested class/ inner classe : imbriquée ou interne
 		class FileOpenException : public std::exception
 		{
 			public:
@@ -47,7 +46,3 @@ class	BitcoinExchange
 		};
 };
 #endif
-
-// FileOpenException est définie comme une classe interne à l'intérieur de la classe BitcoinExchange.
-// Elle hérite de la classe standard std::exception et surcharge la méthode virtuelle what()
-// pour renvoyer un message d'erreur personnalisé.

@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 00:56:29 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/03/15 06:21:57 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/03/15 23:19:44 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,14 +42,13 @@ void	BitcoinExchange::loadDatabase(const std::string& filename)
 		file.close();
 		throw std::runtime_error("Error: database file is empty.");
 	}
-	//std::ifstream::traits_type::eof(), tu accèdes à une fonction statique de ce type de traits qui retourne la valeur représentant la fin de fichier pour ce type de caractère.
 	std::string line, date, value;
 	std::getline(file, line);
 	bool dataFound = false;
 	while(std::getline(file, line))
 	{
 		if (line.empty())
-			continue;
+			continue ;
 		size_t pos = line.find(',');
 		if (pos != std::string::npos)
 		{
@@ -102,8 +101,6 @@ bool	BitcoinExchange::isValidDate(const std::string &date)const
 		bool leapYear = (year % 4 == 0 && (year % 100 != 0 || year % 400 == 0));
 		if (day > (leapYear ? 29 : 28))
 		return false;
-		//fevrier a 28 jours sauf l annee bissextile il a 29 jours
-		//une annee est bissextile si elle est divisible par 4
 	}
 	return true;
 }
@@ -118,10 +115,9 @@ bool BitcoinExchange::isValidInputFormat(const std::string& line, std::string& d
 	size_t pos = line.find('|');
 	if (pos == std::string::npos)
 		return false;
-	date = line.substr(0, pos);//gae dakshi li qbel |
-	valueStr = line.substr(pos + 1);//mor |
+	date = line.substr(0, pos);
+	valueStr = line.substr(pos + 1);|
 
-	//trim whitespaces
 	date.erase(0, date.find_first_not_of(" \t"));
 	date.erase(date.find_last_not_of(" \t") + 1);
 	valueStr.erase(0, valueStr.find_first_not_of(" \t"));
@@ -134,7 +130,6 @@ float   BitcoinExchange::getExchangeRate(const std::string& date) const
 	std::map<std::string, float>::const_iterator it = _data.find(date);
 	if (it != _data.end())
 		return (it->second);
-		//find the closest previous date
 	it = _data.lower_bound(date);
 	if (it != _data.begin() && (it == _data.end() || it->first > date))
 		--it;
@@ -183,7 +178,9 @@ void	BitcoinExchange::processInputFile(const std::string& filename) const
 				std::cout << "Error: too large a number." << std::endl;
 				continue ;
 			}
-		} catch (...) {
+		}
+		catch (...)
+		{
 			std::cout << "Error: invalid value." << std::endl;
 			continue ;
 		}

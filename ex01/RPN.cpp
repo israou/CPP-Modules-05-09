@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 01:00:03 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/03/11 04:44:38 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/03/15 23:18:25 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ int	RPN::performOperation(char op, int a, int b) const
 
 int RPN::evaluate(const std::string& expression)
 {
-	_stack = std::stack<int>();//reintialiser stack
+	_stack = std::stack<int>();
 	for (size_t i = 0; i < expression.length(); i++)
 	{
 		char token = expression[i];
@@ -71,7 +71,7 @@ int RPN::evaluate(const std::string& expression)
 			}
 			int a = _stack.top(); _stack.pop();
 			int b = _stack.top(); _stack.pop();
-			_stack.push(performOperation(token, b, a));//effectuer l operation et pousser le resultat sur la pile
+			_stack.push(performOperation(token, b, a));
 		}
 		else
 			throw InvalidExpressionException();
