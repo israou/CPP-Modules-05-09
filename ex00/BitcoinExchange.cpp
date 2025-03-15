@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 00:56:29 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/03/13 01:00:57 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/03/15 06:21:57 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,11 +37,19 @@ void	BitcoinExchange::loadDatabase(const std::string& filename)
 	std::ifstream file(filename.c_str());
 	if (!file.is_open())
 		throw FileOpenException();
-
+	if (file.peek() == std::ifstream::traits_type::eof())
+	{
+		file.close();
+		throw std::runtime_error("Error: database file is empty.");
+	}
+	//std::ifstream::traits_type::eof(), tu accèdes à une fonction statique de ce type de traits qui retourne la valeur représentant la fin de fichier pour ce type de caractère.
 	std::string line, date, value;
 	std::getline(file, line);
+	bool dataFound = false;
 	while(std::getline(file, line))
 	{
+		if (line.empty())
+			continue;
 		size_t pos = line.find(',');
 		if (pos != std::string::npos)
 		{
@@ -53,6 +61,7 @@ void	BitcoinExchange::loadDatabase(const std::string& filename)
 				{
 					float rate = std::atof(value.c_str());
 					_data[date] = rate;
+					dataFound = true;
 				}
 				catch(const std::exception& e)
 				{
@@ -60,6 +69,10 @@ void	BitcoinExchange::loadDatabase(const std::string& filename)
 				}
 			}
 		}
+	}
+	if (!dataFound)
+	{
+		throw std::runtime_error("Error: no valid data found after header in database file.");
 	}
 	file.close();
 }
@@ -132,20 +145,23 @@ void	BitcoinExchange::processInputFile(const std::string& filename) const
 {
 	std::ifstream file(filename.c_str());
 	if (!file.is_open())
-		throw FileOpenException();
+	{
+		std::cerr << "Error: Cannot open: " << filename << std::endl;
+		exit(1);
+	}
 	std::string line, date, valueStr;
 	std::getline(file, line);
-	while(std::getline(file, line))
+	while (std::getline(file, line))
 	{
 		if (!isValidInputFormat(line, date, valueStr))
 		{
 			std::cout << "Error: bad input ! => " << line << std::endl;
-			continue;
+			continue ;
 		}
 		if (!isValidDate(date))
 		{
 			std::cout << "Error: bad input ! => " << date << std::endl;
-			continue;
+			continue ;
 		}
 		float value;
 		try {
@@ -154,21 +170,22 @@ void	BitcoinExchange::processInputFile(const std::string& filename) const
 			if (*endptr != '\0')
 			{
 				std::cout << "Error: invalid value." << std::endl;
-				continue;
+				continue ;
 			}
 
 			if (value < 0) {
 				std::cout << "Error: not a positive number." << std::endl;
-				continue;
+				continue ;
 			}
 
-			if (value > 1000) {
+			if (value > 1000)
+			{
 				std::cout << "Error: too large a number." << std::endl;
-				continue;
+				continue ;
 			}
 		} catch (...) {
 			std::cout << "Error: invalid value." << std::endl;
-			continue;
+			continue ;
 		}
 
 		float rate = getExchangeRate(date);

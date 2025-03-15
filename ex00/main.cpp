@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/10 01:13:47 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/03/13 00:57:44 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/03/15 06:17:48 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int main(int ac, char **av)
 {
 	if (ac != 2)
 	{
-		std::cout << "Error: could not open file." << std::endl;
+		std::cout << "Error: Bad arguments" << std::endl;
 		return (1);
 	}
 
