@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 00:56:29 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/03/15 23:19:44 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/03/15 23:20:19 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,7 +116,7 @@ bool BitcoinExchange::isValidInputFormat(const std::string& line, std::string& d
 	if (pos == std::string::npos)
 		return false;
 	date = line.substr(0, pos);
-	valueStr = line.substr(pos + 1);|
+	valueStr = line.substr(pos + 1);
 
 	date.erase(0, date.find_first_not_of(" \t"));
 	date.erase(date.find_last_not_of(" \t") + 1);
