@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 00:56:29 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/03/16 06:56:12 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/03/16 07:22:09 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,12 @@ void	BitcoinExchange::loadDatabase(const std::string& filename)
 	}
 	std::string line, date, value;
 	std::getline(file, line);
+	if (line != "date,exchange_rate")
+	{
+		std::cerr << "Error: first line must be exactly 'date, exchange_rate'" << std::endl;
+		file.close();
+		exit(1);
+	}
 	bool dataFound = false;
 	while(std::getline(file, line))
 	{
@@ -193,7 +199,8 @@ void BitcoinExchange::processInputFile(const std::string& filename) const
 				continue;
 			}
 
-			if (value < 0) {
+			if (value < 0)
+			{
 				std::cout << "Error: not a positive number." << std::endl;
 				continue;
 			}
