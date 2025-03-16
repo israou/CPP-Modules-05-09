@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 00:56:29 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/03/15 23:20:19 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/03/16 05:42:18 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -136,6 +136,7 @@ float   BitcoinExchange::getExchangeRate(const std::string& date) const
 	return it->second;
 }
 
+
 void	BitcoinExchange::processInputFile(const std::string& filename) const
 {
 	std::ifstream file(filename.c_str());
@@ -144,18 +145,69 @@ void	BitcoinExchange::processInputFile(const std::string& filename) const
 		std::cerr << "Error: Cannot open: " << filename << std::endl;
 		exit(1);
 	}
+
+	// Vérifier si le fichier est vide
+	if (file.peek() == std::ifstream::traits_type::eof())
+	{
+		std::cerr << "Error: Input file is empty." << std::endl;
+		file.close();
+		return;
+	}
+
 	std::string line, date, valueStr;
 	std::getline(file, line);
+
+	// Vérifier l'en-tête
+	size_t pipePos = line.find('|');
+	if (pipePos == std::string::npos) {
+		std::cerr << "Error: Header must contain the '|' separator" << std::endl;
+		file.close();
+		return;
+	}
+
+	// Extraire et nettoyer les parties de l'en-tête
+	std::string leftPart = line.substr(0, pipePos);
+	std::string rightPart = line.substr(pipePos + 1);
+
+	// Trim les espaces blancs
+	leftPart.erase(0, leftPart.find_first_not_of(" \t"));
+	if (!leftPart.empty())
+		leftPart.erase(leftPart.find_last_not_of(" \t") + 1);
+
+	rightPart.erase(0, rightPart.find_first_not_of(" \t"));
+	if (!rightPart.empty())
+		rightPart.erase(rightPart.find_last_not_of(" \t") + 1);
+
+	// Vérifier que les parties correspondent à "date" et "value"
+	if (leftPart != "date" || rightPart != "value") {
+		std::cerr << "Error: Header must be 'date | value'" << std::endl;
+		file.close();
+		return;
+	}
+
+	// Vérifier s'il y a des données après l'en-tête
+	if (file.peek() == std::ifstream::traits_type::eof())
+	{
+		std::cerr << "Error: No data found after header in input file." << std::endl;
+		file.close();
+		return ;
+	}
+
+	bool dataProcessed = false; // Pour vérifier si au moins une ligne valide a été traitée
+
 	while (std::getline(file, line))
 	{
+		if (line.empty())
+			continue ;
+
 		if (!isValidInputFormat(line, date, valueStr))
 		{
-			std::cout << "Error: bad input ! => " << line << std::endl;
+			std::cout << "Error: bad input => " << line << std::endl;
 			continue ;
 		}
 		if (!isValidDate(date))
 		{
-			std::cout << "Error: bad input ! => " << date << std::endl;
+			std::cout << "Error: bad input => " << date << std::endl;
 			continue ;
 		}
 		float value;
@@ -187,7 +239,13 @@ void	BitcoinExchange::processInputFile(const std::string& filename) const
 
 		float rate = getExchangeRate(date);
 		std::cout << date << " => " << value << " = " << (value * rate) << std::endl;
+		dataProcessed = true;
+	}
+
+	// Vérifier si aucune ligne valide n'a été traitée
+	if (!dataProcessed)
+	{
+		std::cerr << "Error: No valid data found in input file." << std::endl;
 	}
 	file.close();
-
 }
