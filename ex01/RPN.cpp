@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 01:00:03 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/03/16 04:01:08 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/03/17 02:11:32 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,20 +60,15 @@ int RPN::evaluate(const std::string& expression)
 	{
 		if (isspace(expression[i]))
 		{
-			// Si nous avons accumulé un token, le traiter
 			if (!token.empty())
 			{
 				processToken(token);
 				token.clear();
 			}
-			continue;
+			continue ;
 		}
-
-		// Accumule le caractère dans le token courant
 		token += expression[i];
 	}
-
-	// Traiter le dernier token s'il existe
 	if (!token.empty())
 	{
 		processToken(token);
@@ -86,7 +81,6 @@ int RPN::evaluate(const std::string& expression)
 
 void RPN::processToken(const std::string& token)
 {
-	// Si c'est un opérateur (un seul caractère)
 	if (token.size() == 1 && isOperator(token[0]))
 	{
 		if (_stack.size() < 2)
@@ -97,16 +91,14 @@ void RPN::processToken(const std::string& token)
 		int b = _stack.top(); _stack.pop();
 		_stack.push(performOperation(token[0], b, a));
 	}
-	// Sinon c'est un nombre (peut être négatif)
 	else
 	{
-		// Vérifier si c'est un nombre valide
 		bool isNumber = true;
 		size_t startPos = 0;
 
 		if (token[0] == '-' && token.size() > 1)
 		{
-			startPos = 1; // Pour gérer les nombres négatifs
+			startPos = 1;
 		}
 
 		for (size_t i = startPos; i < token.size(); i++)

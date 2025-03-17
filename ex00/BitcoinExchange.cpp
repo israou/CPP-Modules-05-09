@@ -6,7 +6,7 @@
 /*   By: ichaabi <ichaabi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 00:56:29 by ichaabi           #+#    #+#             */
-/*   Updated: 2025/03/16 07:22:09 by ichaabi          ###   ########.fr       */
+/*   Updated: 2025/03/17 02:22:56 by ichaabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -152,23 +152,23 @@ void BitcoinExchange::processInputFile(const std::string& filename) const
 		exit(1);
 	}
 
-	// Vérifier si le fichier est vide
+	//if lfile vide
 	if (file.peek() == std::ifstream::traits_type::eof())
 	{
 		std::cerr << "Error: Input file is empty." << std::endl;
 		file.close();
-		return;
+		return ;
 	}
 
 	std::string line;
 	std::getline(file, line);
 
-	// Vérifier que la première ligne est exactement "date | value"
+	//first line est exactement "date | value"
 	if (line != "date | value")
 	{
 		std::cerr << "Error: First line must be exactly 'date | value'" << std::endl;
 		file.close();
-		return;
+		return ;
 	}
 
 	bool dataProcessed = false;
@@ -177,17 +177,17 @@ void BitcoinExchange::processInputFile(const std::string& filename) const
 	while (std::getline(file, line))
 	{
 		if (line.empty())
-			continue;
+			continue ;
 
 		if (!isValidInputFormat(line, date, valueStr))
 		{
 			std::cout << "Error: bad input => " << line << std::endl;
-			continue;
+			continue ;
 		}
 		if (!isValidDate(date))
 		{
 			std::cout << "Error: bad input => " << date << std::endl;
-			continue;
+			continue ;
 		}
 		float value;
 		try {
@@ -196,25 +196,25 @@ void BitcoinExchange::processInputFile(const std::string& filename) const
 			if (*endptr != '\0')
 			{
 				std::cout << "Error: invalid value." << std::endl;
-				continue;
+				continue ;
 			}
 
 			if (value < 0)
 			{
 				std::cout << "Error: not a positive number." << std::endl;
-				continue;
+				continue ;
 			}
 
 			if (value > 1000)
 			{
 				std::cout << "Error: too large a number." << std::endl;
-				continue;
+				continue ;
 			}
 		}
 		catch (...)
 		{
 			std::cout << "Error: invalid value." << std::endl;
-			continue;
+			continue ;
 		}
 
 		float rate = getExchangeRate(date);
@@ -222,7 +222,7 @@ void BitcoinExchange::processInputFile(const std::string& filename) const
 		dataProcessed = true;
 	}
 
-	// Vérifier si aucune ligne valide n'a été traitée
+	//aucune ligne valide n a ete traité
 	if (!dataProcessed)
 	{
 		std::cerr << "Error: No valid data found in input file." << std::endl;
