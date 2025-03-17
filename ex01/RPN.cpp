@@ -81,42 +81,38 @@ int RPN::evaluate(const std::string& expression)
 
 void RPN::processToken(const std::string& token)
 {
-	if (token.size() == 1 && isOperator(token[0]))
-	{
-		if (_stack.size() < 2)
-		{
-			throw InvalidExpressionException();
-		}
-		int a = _stack.top(); _stack.pop();
-		int b = _stack.top(); _stack.pop();
-		_stack.push(performOperation(token[0], b, a));
-	}
-	else
-	{
-		bool isNumber = true;
-		size_t startPos = 0;
+    if (token.size() == 1 && isOperator(token[0]))
+    {
+        if (_stack.size() < 2)
+            throw InvalidExpressionException();
+        int a = _stack.top(); _stack.pop();
+        int b = _stack.top(); _stack.pop();
+        _stack.push(performOperation(token[0], b, a));
+    }
+    else
+    {
+        bool isNumber = true;
+        size_t startPos = 0;
 
-		if (token[0] == '-' && token.size() > 1)
-		{
-			startPos = 1;
-		}
+        if (token[0] == '-' && token.size() > 1)
+            startPos = 1;
+        for (size_t i = startPos; i < token.size(); i++)
+        {
+            if (!isdigit(token[i]))
+            {
+                isNumber = false;
+                break ;
+            }
+        }
 
-		for (size_t i = startPos; i < token.size(); i++)
-		{
-			if (!isdigit(token[i]))
-			{
-				isNumber = false;
-				break;
-			}
-		}
-
-		if (isNumber)
-		{
-			_stack.push(std::atoi(token.c_str()));
-		}
-		else
-		{
-			throw InvalidExpressionException();
-		}
-	}
+        if (isNumber)
+        {
+            int num = std::atoi(token.c_str());
+            if (num < -9 || num > 9)
+                throw InvalidExpressionException();
+            _stack.push(num);
+        }
+        else
+            throw InvalidExpressionException();
+    }
 }

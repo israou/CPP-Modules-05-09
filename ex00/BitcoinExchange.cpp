@@ -98,6 +98,11 @@ bool	BitcoinExchange::isValidDate(const std::string &date)const
 	int month = std::atoi(date.substr(5, 2).c_str());
 	int day = std::atoi(date.substr(8, 2).c_str());
 
+	int MIN_VALID_YEAR = 2009; // Le Bitcoin a été créé en 2009
+    int MAX_VALID_YEAR = 2023; // Ou toute autre année appropriée
+
+    if (year < MIN_VALID_YEAR || year > MAX_VALID_YEAR)
+        return false;
 	if (year <= 0 || month < 1 || month > 12 || day < 1 || day > 31)
 		return false;
 	if ((month == 4 || month == 6 || month == 9 || month == 11) && day > 30)
@@ -152,7 +157,6 @@ void BitcoinExchange::processInputFile(const std::string& filename) const
 		exit(1);
 	}
 
-	//if lfile vide
 	if (file.peek() == std::ifstream::traits_type::eof())
 	{
 		std::cerr << "Error: Input file is empty." << std::endl;
@@ -163,7 +167,6 @@ void BitcoinExchange::processInputFile(const std::string& filename) const
 	std::string line;
 	std::getline(file, line);
 
-	//first line est exactement "date | value"
 	if (line != "date | value")
 	{
 		std::cerr << "Error: First line must be exactly 'date | value'" << std::endl;
