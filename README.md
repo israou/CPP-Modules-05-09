@@ -220,8 +220,8 @@ Time to process a range of 5 elements with std::deque  : 0.00002 us
 
 ## 👤 Author
 
-**[Your Name]** – 42 Student | Software Engineering  
-GitHub: [@your-username](https://github.com/your-username) | 42 Login: `your_login`
+**israa chaabi** – 42 Student | Software Engineering  
+42 Login: `ichaabi`
 
 ## 📚 Resources
 
